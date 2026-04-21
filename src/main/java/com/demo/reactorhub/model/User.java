@@ -12,7 +12,6 @@ import com.demo.reactorhub.model.enums.Role;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class User {
 
     @Id

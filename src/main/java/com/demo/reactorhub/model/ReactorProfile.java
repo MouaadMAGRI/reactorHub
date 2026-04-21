@@ -2,12 +2,12 @@ package com.demo.reactorhub.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.util.List;
 
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class ReactorProfile {
 
     @Id
@@ -15,10 +15,16 @@ public class ReactorProfile {
     private Long id;
 
     @OneToOne
-    private User user;
+    @JoinColumn(name = "user_id")
+    private User user; // Le compte utilisateur qui possède cette "chaîne"
 
+    private String channelName;
     private String bio;
-    private String avatarUrl;
 
-    private Long totalLikes = 0L;
+    @Column(nullable = false)
+    private Long subscriberCount = 0L;
+
+    // Lien vers les vidéos postées par ce réacteur
+    @OneToMany(mappedBy = "reactorProfile", cascade = CascadeType.ALL)
+    private List<Video> videos;
 }
